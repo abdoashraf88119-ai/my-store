@@ -1,516 +1,292 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ضجة شارع المنزل</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة ضجة شارع المنزل</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:#f5f7fb;
-color:#172033
-}
-header{
-background:#111827;
-color:#fff;
-padding:18px
-}
-.nav{
-max-width:1100px;
-margin:auto;
-display:flex;
-align-items:center;
-gap:15px
-}
-.logo{
-font-size:22px;
-font-weight:bold;
-margin-left:auto
-}
-.search{
-flex:1;
-max-width:420px;
-padding:12px 15px;
-border:0;
-border-radius:12px;
-outline:0
-}
-.container{
-max-width:1100px;
-margin:25px auto;
-padding:0 15px
-}
-.hero{
-background:linear-gradient(135deg,#111827,#334155);
-color:#fff;
-border-radius:20px;
-padding:30px;
-margin-bottom:25px
-}
-.hero h1{margin:0 0 10px}
-.hero p{margin:0;color:#dbe4f0}
-.layout{
-display:grid;
-grid-template-columns:2fr 1fr;
-gap:20px
-}
-.card{
-background:#fff;
-border:1px solid #e5e7eb;
-border-radius:18px;
-padding:18px;
-box-shadow:0 5px 20px #00000008
-}
-.products{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:15px
-}
-.product{
-border:1px solid #e5e7eb;
-border-radius:16px;
-overflow:hidden;
-background:#fff
-}
-.product img{
-width:100%;
-height:150px;
-object-fit:cover;
-background:#f1f5f9
-}
-.info{padding:13px}
-.name{font-weight:bold;margin-bottom:6px}
-.cat{color:#64748b;font-size:13px;margin-bottom:8px}
-.price{font-size:18px;font-weight:bold;margin-bottom:10px}
-button{
-border:0;
-cursor:pointer;
-border-radius:10px;
-padding:10px 13px;
-font-family:inherit
-}
-.add{
-width:100%;
-background:#111827;
-color:#fff
-}
-.add:hover{background:#2563eb}
-.invoice{
-position:sticky;
-top:20px
-}
-.empty{
-text-align:center;
-color:#64748b;
-padding:30px 10px
-}
-.item{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-padding:12px 0;
-border-bottom:1px solid #e5e7eb
-}
-.item-name{font-weight:bold;flex:1}
-.qty{
-display:flex;
-align-items:center;
-gap:6px
-}
-.qty button{
-width:30px;
-height:30px;
-padding:0;
-background:#e2e8f0
-}
-.total{
-display:flex;
-justify-content:space-between;
-font-size:20px;
-font-weight:bold;
-margin-top:18px
-}
-.checkout{
-width:100%;
-margin-top:15px;
-background:#16a34a;
-color:#fff;
-font-size:16px
-}
-.clear{
-width:100%;
-margin-top:8px;
-background:#fee2e2;
-color:#991b1b
-}
-.no-products{
-text-align:center;
-padding:40px;
-color:#64748b
-}
-@media(max-width:850px){
-.layout{grid-template-columns:1fr}
-.invoice{position:static}
-.products{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:550px){
-.nav{flex-wrap:wrap}
-.logo{width:100%}
-.search{max-width:none}
-.products{grid-template-columns:1fr}
-}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Tahoma,Arial}
+header{background:#111827;color:white;padding:20px}
+header h2{margin:0}
+main{max-width:1100px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;margin-bottom:20px;box-shadow:0 3px 15px #0001}
+input,button,select{font:inherit;padding:12px;border:1px solid #ddd;border-radius:9px;margin:5px 0}
+input{width:100%}
+button{cursor:pointer;background:#111827;color:white;border:0}
+button.red{background:#dc2626}
+button.green{background:#15803d}
+button.blue{background:#2563eb}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product,.order{border:1px solid #e5e7eb;padding:14px;border-radius:12px;margin:12px 0}
+.product img{width:75px;height:75px;object-fit:cover;border-radius:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hidden{display:none}
+small{color:#64748b}
+#clock{font-size:20px;font-weight:bold}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="nav">
-<div class="logo">🛍️ ضجة شارع المنزل</div>
-
-<input
-id="search"
-class="search"
-placeholder="ابحث عن منتج..."
-oninput="renderProducts()">
-
-</div>
+ <div class="top">
+  <h2>⚙️ إدارة ضجة شارع المنزل</h2>
+  <div id="clock"></div>
+ </div>
 </header>
 
-<div class="container">
+<main>
 
-<section class="hero">
-<h1>أهلاً بيك 👋</h1>
-<p>اختار المنتجات اللي عايزها واضغط «أضف للفاتورة».</p>
+<section id="login" class="card">
+ <h2>🔐 تسجيل دخول الإدارة</h2>
+ <input id="email" type="email" placeholder="البريد الإلكتروني">
+ <input id="password" type="password" placeholder="كلمة المرور">
+ <button class="green" onclick="login()">دخول</button>
+ <p id="loginMsg"></p>
 </section>
 
-<div class="layout">
+<section id="dashboard" class="hidden">
 
-<main class="card">
-<h2>🛒 المنتجات</h2>
-<div id="products" class="products">
-<div class="no-products">جاري تحميل المنتجات...</div>
-</div>
+ <div class="card">
+  <div class="top">
+   <h2>لوحة التحكم</h2>
+   <button class="red" onclick="logout()">تسجيل الخروج</button>
+  </div>
+  <h3>📊 ملخص المتجر</h3>
+  <div class="row">
+   <div class="product">عدد المنتجات: <b id="productCount">0</b></div>
+   <div class="product">عدد الطلبات: <b id="orderCount">0</b></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>➕ إضافة منتج</h2>
+  <input id="name" placeholder="اسم المنتج">
+  <div class="row">
+   <input id="price" type="number" min="0" placeholder="السعر بالجنيه">
+   <input id="stock" type="number" min="0" placeholder="الكمية بالمخزن">
+  </div>
+  <input id="cat" placeholder="القسم">
+  <input id="img" placeholder="رابط صورة المنتج (اختياري)">
+  <button class="green" onclick="addProduct()">حفظ المنتج</button>
+  <p id="productMsg"></p>
+ </div>
+
+ <div class="card">
+  <h2>📦 المخزن والمنتجات</h2>
+  <div id="products">جاري التحميل...</div>
+ </div>
+
+ <div class="card">
+  <h2>🧾 طلبات العملاء</h2>
+  <div id="orders">جاري التحميل...</div>
+ </div>
+
+</section>
 </main>
 
-<aside class="card invoice">
-<h2>🧾 الفاتورة</h2>
-
-<div id="cart"></div>
-
-<div class="total">
-<span>الإجمالي</span>
-<span id="total">0 جنيه</span>
-</div>
-
-<button class="checkout" onclick="checkout()">
-إتمام الطلب
-</button>
-
-<button class="clear" onclick="clearCart()">
-مسح الفاتورة
-</button>
-
-</aside>
-
-</div>
-</div>
-
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-
-const firebaseConfig = {
-apiKey:"AIzaSyCp-Ox4b9nMra0OlR0awSNPtJWTA6gyqUo",
-authDomain:"dagga-store.firebaseapp.com",
-databaseURL:"https://dagga-store-default-rtdb.firebaseio.com",
-projectId:"dagga-store",
-storageBucket:"dagga-store.firebasestorage.app",
-messagingSenderId:"471350593663",
-appId:"1:471350593663:web:198bc18047e1129e8ed74a"
+const firebaseConfig={
+ apiKey:"AIzaSyCp-Ox4b9nMra0OlR0awSNPtJWTA6gyqUo",
+ authDomain:"dagga-store.firebaseapp.com",
+ databaseURL:"https://dagga-store-default-rtdb.firebaseio.com",
+ projectId:"dagga-store",
+ storageBucket:"dagga-store.firebasestorage.app",
+ messagingSenderId:"471350593663",
+ appId:"1:471350593663:web:198bc18047e1129e8ed74a"
 };
 
 firebase.initializeApp(firebaseConfig);
 
-const database = firebase.database();
+const auth=firebase.auth();
+const db=firebase.database();
 
-let products = [];
-let cart = [];
+const ADMIN_UID="2icApYjXFmeZZx27EIVSA3ITGn53";
+
+let products=[];
+let orders=[];
+let active=false;
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
 
 function money(n){
-return Number(n || 0).toLocaleString("ar-EG")+" جنيه";
+ return Number(n||0).toLocaleString("ar-EG")+" جنيه";
 }
 
-function escapeHtml(text){
-return String(text || "")
-.replaceAll("&","&amp;")
-.replaceAll("<","&lt;")
-.replaceAll(">","&gt;")
-.replaceAll('"',"&quot;")
-.replaceAll("'","&#039;");
+function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ document.getElementById("loginMsg").textContent="جاري الدخول...";
+ auth.signInWithEmailAndPassword(email,password)
+ .catch(e=>{
+  document.getElementById("loginMsg").textContent="تعذر الدخول: "+e.message;
+ });
 }
 
-/* قراءة المنتجات من Firebase */
-database.ref("products").on("value", snapshot => {
+function logout(){
+ auth.signOut();
+}
 
-products = [];
-
-snapshot.forEach(child => {
-
-products.push({
-id:child.key,
-...child.val()
+auth.onAuthStateChanged(user=>{
+ if(user && user.uid===ADMIN_UID){
+  active=true;
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  startDashboard();
+ }else{
+  active=false;
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+  if(user) auth.signOut();
+ }
 });
 
-});
+function startDashboard(){
+ db.ref("products").on("value",snap=>{
+  products=[];
+  snap.forEach(c=>products.push({id:c.key,...c.val()}));
+  renderProducts();
+ });
 
-renderProducts();
+ db.ref("orders").on("value",snap=>{
+  orders=[];
+  snap.forEach(c=>orders.push({id:c.key,...c.val()}));
+  orders.reverse();
+  renderOrders();
+ });
+}
 
-});
+async function addProduct(){
+ if(!active)return;
 
-/* عرض المنتجات */
+ const name=document.getElementById("name").value.trim();
+ const price=Number(document.getElementById("price").value);
+ const stock=Number(document.getElementById("stock").value);
+ const cat=document.getElementById("cat").value.trim();
+ const img=document.getElementById("img").value.trim();
+
+ if(!name || !Number.isFinite(price) || price<0 ||
+    !Number.isInteger(stock) || stock<0){
+  alert("اكتب اسم المنتج والسعر والكمية بشكل صحيح");
+  return;
+ }
+
+ try{
+  await db.ref("products").push({
+   name,price,stock,cat,img
+  });
+  ["name","price","stock","cat","img"].forEach(id=>{
+   document.getElementById(id).value="";
+  });
+  document.getElementById("productMsg").textContent="تم حفظ المنتج بنجاح";
+ }catch(e){
+  alert("تعذر حفظ المنتج: "+e.message);
+ }
+}
+
 function renderProducts(){
+ document.getElementById("productCount").textContent=products.length;
+ const box=document.getElementById("products");
 
-const box=document.getElementById("products");
+ if(!products.length){
+  box.textContent="لا توجد منتجات حتى الآن";
+  return;
+ }
 
-const search=document
-.getElementById("search")
-.value
-.trim()
-.toLowerCase();
-
-const list=products.filter(p => {
-
-const name=String(p.name || "").toLowerCase();
-const cat=String(p.cat || "").toLowerCase();
-
-return name.includes(search) || cat.includes(search);
-
-});
-
-if(!list.length){
-
-box.innerHTML=`
-<div class="no-products">
-لا توجد منتجات متاحة حالياً.
-</div>
-`;
-
-return;
+ box.innerHTML=products.map(p=>`
+  <div class="product">
+   <div class="top">
+    <div>
+     <b>${esc(p.name)}</b><br>
+     <small>${esc(p.cat||"بدون قسم")} · ${money(p.price)}</small><br>
+     <small>المخزون: ${Number(p.stock||0)}</small>
+    </div>
+    ${p.img?`<img src="${esc(p.img)}" alt="">`:""}
+   </div>
+   <div class="row">
+    <input id="price-${p.id}" type="number" min="0" value="${Number(p.price||0)}" placeholder="السعر">
+    <input id="stock-${p.id}" type="number" min="0" value="${Number(p.stock||0)}" placeholder="الكمية">
+   </div>
+   <button class="blue" onclick="updateProduct('${p.id}')">حفظ التعديل</button>
+   <button class="red" onclick="deleteProduct('${p.id}')">حذف المنتج</button>
+  </div>
+ `).join("");
 }
 
-box.innerHTML=list.map(p=>{
+async function updateProduct(id){
+ const price=Number(document.getElementById("price-"+id).value);
+ const stock=Number(document.getElementById("stock-"+id).value);
 
-const image=p.img || "https://via.placeholder.com/500x350?text=Product";
+ if(!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){
+  alert("راجع السعر والكمية");
+  return;
+ }
 
-return `
-<div class="product">
-
-<img src="${image}" alt="${escapeHtml(p.name)}">
-
-<div class="info">
-
-<div class="name">
-${escapeHtml(p.name)}
-</div>
-
-<div class="cat">
-${escapeHtml(p.cat || "")}
-</div>
-
-<div class="price">
-${money(p.price)}
-</div>
-
-<button class="add" onclick="addToCart('${p.id}')">
-➕ أضف للفاتورة
-</button>
-
-</div>
-</div>
-`;
-
-}).join("");
-
+ try{
+  await db.ref("products/"+id).update({price,stock});
+  alert("تم التعديل");
+ }catch(e){alert(e.message);}
 }
 
-/* إضافة منتج */
-function addToCart(id){
-
-const product=products.find(p=>p.id===id);
-
-if(!product)return;
-
-const existing=cart.find(x=>x.id===id);
-
-if(existing){
-
-existing.qty++;
-
-}else{
-
-cart.push({
-id:product.id,
-name:product.name,
-price:Number(product.price || 0),
-qty:1
-});
-
+async function deleteProduct(id){
+ if(!confirm("هل أنت متأكد من حذف المنتج؟"))return;
+ try{
+  await db.ref("products/"+id).remove();
+ }catch(e){alert(e.message);}
 }
 
-renderCart();
+function renderOrders(){
+ document.getElementById("orderCount").textContent=orders.length;
+ const box=document.getElementById("orders");
 
+ if(!orders.length){
+  box.textContent="لا توجد طلبات حتى الآن";
+  return;
+ }
+
+ box.innerHTML=orders.map(o=>{
+  const items=Array.isArray(o.items)?o.items:[];
+  return `
+   <div class="order">
+    <b>طلب رقم: ${esc(o.id)}</b><br>
+    <small>${esc(o.date||"")}</small>
+    <p>${items.map(i=>`${esc(i.name)} × ${Number(i.qty||0)}`).join("<br>")}</p>
+    <b>الإجمالي: ${money(o.total)}</b>
+    <p>الحالة: ${esc(o.status||"جديد")}</p>
+    <select id="status-${o.id}">
+     ${["جديد","قيد التجهيز","تم التسليم","ملغي"].map(s=>
+      `<option ${o.status===s?"selected":""}>${s}</option>`
+     ).join("")}
+    </select>
+    <button class="blue" onclick="updateOrder('${o.id}')">تحديث الحالة</button>
+   </div>
+  `;
+ }).join("");
 }
 
-/* تغيير الكمية */
-function changeQty(id,change){
-
-const item=cart.find(x=>x.id===id);
-
-if(!item)return;
-
-item.qty+=change;
-
-if(item.qty<=0){
-
-cart=cart.filter(x=>x.id!==id);
-
+async function updateOrder(id){
+ const status=document.getElementById("status-"+id).value;
+ try{
+  await db.ref("orders/"+id+"/status").set(status);
+  alert("تم تحديث حالة الطلب");
+ }catch(e){alert(e.message);}
 }
 
-renderCart();
-
+function updateClock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("ar-EG");
 }
-
-/* عرض الفاتورة */
-function renderCart(){
-
-const box=document.getElementById("cart");
-
-if(!cart.length){
-
-box.innerHTML=`
-<div class="empty">
-الفاتورة فاضية.<br>
-اختار منتج من القائمة.
-</div>
-`;
-
-document.getElementById("total").textContent="0 جنيه";
-
-return;
-
-}
-
-let total=0;
-
-box.innerHTML=cart.map(item=>{
-
-const lineTotal=item.price*item.qty;
-
-total+=lineTotal;
-
-return `
-<div class="item">
-
-<div class="item-name">
-${escapeHtml(item.name)}
-<br>
-<small>${money(item.price)}</small>
-</div>
-
-<div class="qty">
-
-<button onclick="changeQty('${item.id}',-1)">
-−
-</button>
-
-<span>${item.qty}</span>
-
-<button onclick="changeQty('${item.id}',1)">
-+
-</button>
-
-</div>
-
-</div>
-`;
-
-}).join("");
-
-document.getElementById("total").textContent=money(total);
-
-}
-
-/* مسح الفاتورة */
-function clearCart(){
-
-cart=[];
-
-renderCart();
-
-}
-
-/* إرسال الطلب إلى الإدارة */
-function checkout(){
-
-if(!cart.length){
-
-alert("الفاتورة فاضية.");
-
-return;
-
-}
-
-const total=cart.reduce(
-(sum,item)=>sum+(item.price*item.qty),
-0
-);
-
-const order={
-
-date:new Date().toLocaleString("ar-EG"),
-
-items:cart,
-
-total:total,
-
-status:"جديد"
-
-};
-
-database.ref("orders").push(order)
-
-.then(()=>{
-
-alert(
-"تم تسجيل الطلب بنجاح ✅\nالإجمالي: "+money(total)
-);
-
-cart=[];
-
-renderCart();
-
-})
-
-.catch(error=>{
-
-alert("حصل خطأ أثناء إرسال الطلب.");
-
-console.error(error);
-
-});
-
-}
-
-renderCart();
-
+setInterval(updateClock,1000);
+updateClock();
 </script>
-
 </body>
 </html>
