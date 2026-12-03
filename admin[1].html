@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة المتجر</title>
+<style>
+body{font-family:Tahoma,Arial;background:#f5f7fb;margin:0;color:#172033}.wrap{max-width:1000px;margin:30px auto;padding:20px}.card{background:#fff;border-radius:18px;padding:22px;margin-bottom:18px;border:1px solid #e5e7eb}input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;box-sizing:border-box}button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:#111827;color:#fff}.danger{background:#fee2e2;color:#991b1b}.hidden{display:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#fff;border:1px solid #eee;border-radius:14px;padding:15px}.stat b{font-size:22px;display:block;margin-top:5px}@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<div id="login" class="card"><h2>🔐 إدارة المتجر</h2><p>هذه الصفحة لصاحب المتجر فقط.</p><input id="pw" type="password" placeholder="كلمة المرور"><button class="primary" onclick="login()">دخول</button><p id="err" style="color:#b91c1c"></p></div>
+<div id="app" class="hidden"><h1>⚙️ لوحة إدارة المتجر</h1>
+<div class="stats"><div class="stat">المنتجات<b id="pc">0</b></div><div class="stat">الطلبات<b id="oc">0</b></div><div class="stat">المخزون<b id="sc">0</b></div><div class="stat">المبيعات<b id="sales">0</b></div></div>
+<div class="card"><h2>➕ إضافة منتج</h2><input id="name" placeholder="اسم المنتج"><input id="cat" placeholder="التصنيف"><input id="price" type="number" placeholder="السعر"><input id="stock" type="number" placeholder="الكمية"><input id="img" placeholder="رابط صورة المنتج (اختياري)"><button class="primary" onclick="add()">إضافة المنتج</button></div>
+<div class="card"><h2>📦 المنتجات</h2><div id="products"></div></div><div class="card"><h2>🧾 الطلبات</h2><div id="orders"></div></div></div></div>
+<script>
+const KEY='shop_pro_v1', PASSWORD='1234'; let db=JSON.parse(localStorage.getItem(KEY)||'null')||{settings:{name:'متجري',currency:'جنيه'},products:[],orders:[],cart:[]};
+const money=n=>Number(n).toLocaleString('ar-EG')+' '+(db.settings.currency||'جنيه');
+function login(){if(document.getElementById('pw').value===PASSWORD){sessionStorage.admin='1';show()}else err.textContent='كلمة المرور غير صحيحة'}
+function show(){loginEl.classList.add('hidden');app.classList.remove('hidden');render()}
+const loginEl=document.getElementById('login'),app=document.getElementById('app');
+function render(){pc.textContent=db.products.length;oc.textContent=db.orders.length;sc.textContent=db.products.reduce((s,p)=>s+Number(p.stock||0),0);sales.textContent=money(db.orders.reduce((s,o)=>s+Number(o.total||0),0));products.innerHTML=db.products.map(p=>'<div style="padding:10px 0;border-bottom:1px solid #eee"><b>'+p.name+'</b> — '+money(p.price)+' — المخزون: '+(p.stock||0)+' <button class="danger" onclick="del('+p.id+')">حذف</button></div>').join('')||'لا توجد منتجات';orders.innerHTML=db.orders.map(o=>'<div style="padding:12px 0;border-bottom:1px solid #eee"><b>طلب #'+o.id+'</b> — '+o.name+' — '+o.phone+'<br>'+o.address+'<br>الإجمالي: '+money(o.total)+' — الحالة: '+o.status+'</div>').join('')||'لا توجد طلبات'}
+function add(){let n=name.value.trim(),c=cat.value.trim()||'عام',p=Number(price.value),s=Number(stock.value)||0,i=img.value.trim();if(!n||!p)return alert('اكتب اسم المنتج والسعر');db.products.push({id:Date.now(),name:n,cat:c,price:p,stock:s,img:i,emoji:'🛍️'});save();location.reload()}
+function del(id){if(confirm('حذف المنتج؟')){db.products=db.products.filter(p=>p.id!==id);db.cart=db.cart.filter(x=>x!==id);save();render()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+if(sessionStorage.admin==='1')show();
+</script></body></html>
