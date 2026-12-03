@@ -3,188 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ضجة شارع المنزل - متجر</title>
+<title>ضجة شارع المنزل</title>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:#f5f7fb;
-  color:#172033
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f5f7fb;
+color:#172033
 }
 header{
-  background:#111827;
-  color:white;
-  padding:18px 20px;
-  position:sticky;
-  top:0;
-  z-index:10
+background:#111827;
+color:#fff;
+padding:18px
 }
 .nav{
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  gap:15px
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+gap:15px
 }
 .logo{
-  font-size:22px;
-  font-weight:bold;
-  margin-left:auto
+font-size:22px;
+font-weight:bold;
+margin-left:auto
 }
 .search{
-  flex:1;
-  max-width:420px;
-  padding:12px 15px;
-  border:0;
-  border-radius:12px;
-  outline:none
+flex:1;
+max-width:420px;
+padding:12px 15px;
+border:0;
+border-radius:12px;
+outline:0
 }
 .container{
-  max-width:1100px;
-  margin:25px auto;
-  padding:0 15px
+max-width:1100px;
+margin:25px auto;
+padding:0 15px
 }
 .hero{
-  background:linear-gradient(135deg,#111827,#334155);
-  color:white;
-  border-radius:20px;
-  padding:30px;
-  margin-bottom:25px
+background:linear-gradient(135deg,#111827,#334155);
+color:#fff;
+border-radius:20px;
+padding:30px;
+margin-bottom:25px
 }
 .hero h1{margin:0 0 10px}
 .hero p{margin:0;color:#dbe4f0}
 .layout{
-  display:grid;
-  grid-template-columns:2fr 1fr;
-  gap:20px
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px
 }
 .card{
-  background:white;
-  border:1px solid #e5e7eb;
-  border-radius:18px;
-  padding:18px;
-  box-shadow:0 5px 20px #00000008
+background:#fff;
+border:1px solid #e5e7eb;
+border-radius:18px;
+padding:18px;
+box-shadow:0 5px 20px #00000008
 }
 .products{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px
 }
 .product{
-  border:1px solid #e5e7eb;
-  border-radius:16px;
-  overflow:hidden;
-  background:white;
-  transition:.2s
-}
-.product:hover{
-  transform:translateY(-3px);
-  box-shadow:0 8px 25px #00000012
+border:1px solid #e5e7eb;
+border-radius:16px;
+overflow:hidden;
+background:#fff
 }
 .product img{
-  width:100%;
-  height:150px;
-  object-fit:cover;
-  background:#f1f5f9
+width:100%;
+height:150px;
+object-fit:cover;
+background:#f1f5f9
 }
 .info{padding:13px}
-.name{
-  font-weight:bold;
-  margin-bottom:6px
-}
-.cat{
-  color:#64748b;
-  font-size:13px;
-  margin-bottom:8px
-}
-.price{
-  font-size:18px;
-  font-weight:bold;
-  margin-bottom:10px
-}
+.name{font-weight:bold;margin-bottom:6px}
+.cat{color:#64748b;font-size:13px;margin-bottom:8px}
+.price{font-size:18px;font-weight:bold;margin-bottom:10px}
 button{
-  border:0;
-  cursor:pointer;
-  border-radius:10px;
-  padding:10px 13px;
-  font-family:inherit
+border:0;
+cursor:pointer;
+border-radius:10px;
+padding:10px 13px;
+font-family:inherit
 }
 .add{
-  width:100%;
-  background:#111827;
-  color:white
+width:100%;
+background:#111827;
+color:#fff
 }
 .add:hover{background:#2563eb}
 .invoice{
-  position:sticky;
-  top:95px
+position:sticky;
+top:20px
 }
-.invoice h2{margin-top:0}
 .empty{
-  text-align:center;
-  color:#64748b;
-  padding:30px 10px
+text-align:center;
+color:#64748b;
+padding:30px 10px
 }
 .item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:12px 0;
-  border-bottom:1px solid #e5e7eb
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:12px 0;
+border-bottom:1px solid #e5e7eb
 }
-.item-name{
-  font-weight:bold;
-  flex:1
-}
+.item-name{font-weight:bold;flex:1}
 .qty{
-  display:flex;
-  align-items:center;
-  gap:6px
+display:flex;
+align-items:center;
+gap:6px
 }
 .qty button{
-  width:30px;
-  height:30px;
-  padding:0;
-  background:#e2e8f0
+width:30px;
+height:30px;
+padding:0;
+background:#e2e8f0
 }
 .total{
-  display:flex;
-  justify-content:space-between;
-  font-size:20px;
-  font-weight:bold;
-  margin-top:18px
+display:flex;
+justify-content:space-between;
+font-size:20px;
+font-weight:bold;
+margin-top:18px
 }
 .checkout{
-  width:100%;
-  margin-top:15px;
-  background:#16a34a;
-  color:white;
-  font-size:16px
+width:100%;
+margin-top:15px;
+background:#16a34a;
+color:#fff;
+font-size:16px
 }
 .clear{
-  width:100%;
-  margin-top:8px;
-  background:#fee2e2;
-  color:#991b1b
+width:100%;
+margin-top:8px;
+background:#fee2e2;
+color:#991b1b
 }
 .no-products{
-  text-align:center;
-  padding:40px;
-  color:#64748b
+text-align:center;
+padding:40px;
+color:#64748b
 }
 @media(max-width:850px){
-  .layout{grid-template-columns:1fr}
-  .invoice{position:static}
-  .products{grid-template-columns:repeat(2,1fr)}
+.layout{grid-template-columns:1fr}
+.invoice{position:static}
+.products{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:550px){
-  .nav{flex-wrap:wrap}
-  .logo{width:100%}
-  .search{max-width:none}
-  .products{grid-template-columns:1fr}
+.nav{flex-wrap:wrap}
+.logo{width:100%}
+.search{max-width:none}
+.products{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -192,285 +169,345 @@ button{
 <body>
 
 <header>
-  <div class="nav">
-    <div class="logo">🛍️ ضجة شارع المنزل</div>
-    <input
-      id="search"
-      class="search"
-      type="text"
-      placeholder="ابحث عن منتج..."
-      oninput="renderProducts()"
-    >
-  </div>
+<div class="nav">
+<div class="logo">🛍️ ضجة شارع المنزل</div>
+
+<input
+id="search"
+class="search"
+placeholder="ابحث عن منتج..."
+oninput="renderProducts()">
+
+</div>
 </header>
 
 <div class="container">
 
-  <section class="hero">
-    <h1>أهلاً بيك 👋</h1>
-    <p>اختار المنتجات اللي عايزها واضغط «أضف للفاتورة».</p>
-  </section>
+<section class="hero">
+<h1>أهلاً بيك 👋</h1>
+<p>اختار المنتجات اللي عايزها واضغط «أضف للفاتورة».</p>
+</section>
 
-  <div class="layout">
+<div class="layout">
 
-    <main class="card">
-      <h2>🛒 المنتجات</h2>
-      <div id="products" class="products"></div>
-    </main>
-
-    <aside class="card invoice">
-      <h2>🧾 الفاتورة</h2>
-      <div id="cart"></div>
-
-      <div class="total">
-        <span>الإجمالي</span>
-        <span id="total">0 جنيه</span>
-      </div>
-
-      <button class="checkout" onclick="checkout()">
-        إتمام الطلب
-      </button>
-
-      <button class="clear" onclick="clearCart()">
-        مسح الفاتورة
-      </button>
-    </aside>
-
-  </div>
+<main class="card">
+<h2>🛒 المنتجات</h2>
+<div id="products" class="products">
+<div class="no-products">جاري تحميل المنتجات...</div>
 </div>
+</main>
+
+<aside class="card invoice">
+<h2>🧾 الفاتورة</h2>
+
+<div id="cart"></div>
+
+<div class="total">
+<span>الإجمالي</span>
+<span id="total">0 جنيه</span>
+</div>
+
+<button class="checkout" onclick="checkout()">
+إتمام الطلب
+</button>
+
+<button class="clear" onclick="clearCart()">
+مسح الفاتورة
+</button>
+
+</aside>
+
+</div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
 
-const DB_KEY = "shop_pro_v1";
+const firebaseConfig = {
+apiKey:"AIzaSyCp-Ox4b9nMra0OlR0awSNPtJWTA6gyqUo",
+authDomain:"dagga-store.firebaseapp.com",
+databaseURL:"https://dagga-store-default-rtdb.firebaseio.com",
+projectId:"dagga-store",
+storageBucket:"dagga-store.firebasestorage.app",
+messagingSenderId:"471350593663",
+appId:"1:471350593663:web:198bc18047e1129e8ed74a"
+};
 
-let db = JSON.parse(localStorage.getItem(DB_KEY) || "null");
+firebase.initializeApp(firebaseConfig);
 
-if(!db){
-  db = {
-    products: [],
-    orders: [],
-    cart: []
-  };
-}
+const database = firebase.database();
 
-db.products = db.products || [];
-db.cart = db.cart || [];
-
+let products = [];
 let cart = [];
 
 function money(n){
-  return Number(n || 0).toLocaleString("ar-EG") + " جنيه";
-}
-
-function renderProducts(){
-
-  const box = document.getElementById("products");
-  const search = document.getElementById("search").value.trim().toLowerCase();
-
-  let products = db.products.filter(p => {
-
-    const name = String(p.name || "").toLowerCase();
-    const cat = String(p.cat || "").toLowerCase();
-
-    return name.includes(search) || cat.includes(search);
-  });
-
-  if(!products.length){
-
-    box.innerHTML = `
-      <div class="no-products">
-        لا توجد منتجات متاحة حالياً.
-      </div>
-    `;
-
-    return;
-  }
-
-  box.innerHTML = products.map(p => {
-
-    const image = p.img || "https://via.placeholder.com/500x350?text=Product";
-
-    return `
-      <div class="product">
-
-        <img src="${image}" alt="${escapeHtml(p.name || "منتج")}">
-
-        <div class="info">
-
-          <div class="name">
-            ${escapeHtml(p.name || "منتج")}
-          </div>
-
-          <div class="cat">
-            ${escapeHtml(p.cat || "")}
-          </div>
-
-          <div class="price">
-            ${money(p.price)}
-          </div>
-
-          <button
-            class="add"
-            onclick="addToCart('${p.id}')"
-          >
-            ➕ أضف للفاتورة
-          </button>
-
-        </div>
-
-      </div>
-    `;
-
-  }).join("");
+return Number(n || 0).toLocaleString("ar-EG")+" جنيه";
 }
 
 function escapeHtml(text){
-
-  return String(text)
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
+return String(text || "")
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
 }
 
-function addToCart(id){
+/* قراءة المنتجات من Firebase */
+database.ref("products").on("value", snapshot => {
 
-  const product = db.products.find(p => String(p.id) === String(id));
+products = [];
 
-  if(!product) return;
+snapshot.forEach(child => {
 
-  const existing = cart.find(x => String(x.id) === String(id));
+products.push({
+id:child.key,
+...child.val()
+});
 
-  if(existing){
-    existing.qty++;
-  }else{
-    cart.push({
-      id:product.id,
-      name:product.name,
-      price:Number(product.price || 0),
-      qty:1
-    });
-  }
-
-  renderCart();
-}
-
-function changeQty(id,change){
-
-  const item = cart.find(x => String(x.id) === String(id));
-
-  if(!item) return;
-
-  item.qty += change;
-
-  if(item.qty <= 0){
-    cart = cart.filter(x => String(x.id) !== String(id));
-  }
-
-  renderCart();
-}
-
-function renderCart(){
-
-  const box = document.getElementById("cart");
-
-  if(!cart.length){
-
-    box.innerHTML = `
-      <div class="empty">
-        الفاتورة فاضية.<br>
-        اختار منتج من القائمة.
-      </div>
-    `;
-
-    document.getElementById("total").textContent = "0 جنيه";
-
-    return;
-  }
-
-  let total = 0;
-
-  box.innerHTML = cart.map(item => {
-
-    const lineTotal = item.price * item.qty;
-
-    total += lineTotal;
-
-    return `
-      <div class="item">
-
-        <div class="item-name">
-          ${escapeHtml(item.name)}
-          <br>
-          <small>${money(item.price)}</small>
-        </div>
-
-        <div class="qty">
-
-          <button onclick="changeQty('${item.id}',-1)">
-            −
-          </button>
-
-          <span>${item.qty}</span>
-
-          <button onclick="changeQty('${item.id}',1)">
-            +
-          </button>
-
-        </div>
-
-      </div>
-    `;
-
-  }).join("");
-
-  document.getElementById("total").textContent = money(total);
-}
-
-function clearCart(){
-
-  cart = [];
-  renderCart();
-}
-
-function checkout(){
-
-  if(!cart.length){
-
-    alert("الفاتورة فاضية.");
-
-    return;
-  }
-
-  const total = cart.reduce(
-    (sum,item) => sum + item.price * item.qty,
-    0
-  );
-
-  const order = {
-    id:Date.now(),
-    date:new Date().toLocaleString("ar-EG"),
-    items:JSON.parse(JSON.stringify(cart)),
-    total:total,
-    status:"جديد"
-  };
-
-  db.orders.push(order);
-
-  localStorage.setItem(DB_KEY,JSON.stringify(db));
-
-  alert(
-    "تم تسجيل الطلب بنجاح ✅\nالإجمالي: " +
-    money(total)
-  );
-
-  cart = [];
-
-  renderCart();
-}
+});
 
 renderProducts();
+
+});
+
+/* عرض المنتجات */
+function renderProducts(){
+
+const box=document.getElementById("products");
+
+const search=document
+.getElementById("search")
+.value
+.trim()
+.toLowerCase();
+
+const list=products.filter(p => {
+
+const name=String(p.name || "").toLowerCase();
+const cat=String(p.cat || "").toLowerCase();
+
+return name.includes(search) || cat.includes(search);
+
+});
+
+if(!list.length){
+
+box.innerHTML=`
+<div class="no-products">
+لا توجد منتجات متاحة حالياً.
+</div>
+`;
+
+return;
+}
+
+box.innerHTML=list.map(p=>{
+
+const image=p.img || "https://via.placeholder.com/500x350?text=Product";
+
+return `
+<div class="product">
+
+<img src="${image}" alt="${escapeHtml(p.name)}">
+
+<div class="info">
+
+<div class="name">
+${escapeHtml(p.name)}
+</div>
+
+<div class="cat">
+${escapeHtml(p.cat || "")}
+</div>
+
+<div class="price">
+${money(p.price)}
+</div>
+
+<button class="add" onclick="addToCart('${p.id}')">
+➕ أضف للفاتورة
+</button>
+
+</div>
+</div>
+`;
+
+}).join("");
+
+}
+
+/* إضافة منتج */
+function addToCart(id){
+
+const product=products.find(p=>p.id===id);
+
+if(!product)return;
+
+const existing=cart.find(x=>x.id===id);
+
+if(existing){
+
+existing.qty++;
+
+}else{
+
+cart.push({
+id:product.id,
+name:product.name,
+price:Number(product.price || 0),
+qty:1
+});
+
+}
+
+renderCart();
+
+}
+
+/* تغيير الكمية */
+function changeQty(id,change){
+
+const item=cart.find(x=>x.id===id);
+
+if(!item)return;
+
+item.qty+=change;
+
+if(item.qty<=0){
+
+cart=cart.filter(x=>x.id!==id);
+
+}
+
+renderCart();
+
+}
+
+/* عرض الفاتورة */
+function renderCart(){
+
+const box=document.getElementById("cart");
+
+if(!cart.length){
+
+box.innerHTML=`
+<div class="empty">
+الفاتورة فاضية.<br>
+اختار منتج من القائمة.
+</div>
+`;
+
+document.getElementById("total").textContent="0 جنيه";
+
+return;
+
+}
+
+let total=0;
+
+box.innerHTML=cart.map(item=>{
+
+const lineTotal=item.price*item.qty;
+
+total+=lineTotal;
+
+return `
+<div class="item">
+
+<div class="item-name">
+${escapeHtml(item.name)}
+<br>
+<small>${money(item.price)}</small>
+</div>
+
+<div class="qty">
+
+<button onclick="changeQty('${item.id}',-1)">
+−
+</button>
+
+<span>${item.qty}</span>
+
+<button onclick="changeQty('${item.id}',1)">
++
+</button>
+
+</div>
+
+</div>
+`;
+
+}).join("");
+
+document.getElementById("total").textContent=money(total);
+
+}
+
+/* مسح الفاتورة */
+function clearCart(){
+
+cart=[];
+
+renderCart();
+
+}
+
+/* إرسال الطلب إلى الإدارة */
+function checkout(){
+
+if(!cart.length){
+
+alert("الفاتورة فاضية.");
+
+return;
+
+}
+
+const total=cart.reduce(
+(sum,item)=>sum+(item.price*item.qty),
+0
+);
+
+const order={
+
+date:new Date().toLocaleString("ar-EG"),
+
+items:cart,
+
+total:total,
+
+status:"جديد"
+
+};
+
+database.ref("orders").push(order)
+
+.then(()=>{
+
+alert(
+"تم تسجيل الطلب بنجاح ✅\nالإجمالي: "+money(total)
+);
+
+cart=[];
+
+renderCart();
+
+})
+
+.catch(error=>{
+
+alert("حصل خطأ أثناء إرسال الطلب.");
+
+console.error(error);
+
+});
+
+}
+
 renderCart();
 
 </script>
